@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waroeng HTS – Jajanan Kekinian Tanjungpinang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:       #c0160a;
+      --red-dark:  #8b0d04;
+      --red-light: #e63b2e;
+      --orange:    #e07830;
+      --gold:      #d4a017;
+      --cream:     #fff8f0;
+      --white:     #ffffff;
+      --text-dark: #1a0a00;
+      --text-mid:  #4a1f0f;
+      --card-bg:   #fff3ea;
+      --radius:    16px;
+      --shadow:    0 8px 32px rgba(192,22,10,.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+    /* NAVBAR */
+    nav {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--cream);
+      display: flex; justify-content: center; align-items: center; gap: 4px;
+      padding: 12px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    nav a {
+      text-decoration: none; font-weight: 700; font-size: .85rem;
+      color: var(--text-mid); padding: 9px 22px; border-radius: 999px; line-height: 1; display: inline-flex; align-items: center;
+      transition: background .25s, color .25s;
+    }
+    nav a:hover { background: var(--red-light); color: var(--white); }
+    nav a.nav-active { background: var(--red); color: var(--white); }
+
+    /* HERO */
+    #hero {
+      background: radial-gradient(ellipse at 60% 40%, #a50b02 0%, #6b0600 60%, #3d0200 100%);
+      min-height: 92vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 60px 24px 80px; text-align: center;
+    }
+    .chili-deco {
+      position: absolute; pointer-events: none;
+      font-size: clamp(2rem,6vw,5rem);
+      animation: floatChili 6s ease-in-out infinite; opacity: .85;
+    }
+    .chili-deco:nth-child(1) { top:8%;  left:4%;  animation-delay:0s;   transform:rotate(-30deg); }
+    .chili-deco:nth-child(2) { top:15%; right:6%; animation-delay:1s;   transform:rotate(20deg); }
+    .chili-deco:nth-child(3) { bottom:18%;left:8%;animation-delay:2s;   transform:rotate(15deg); }
+    .chili-deco:nth-child(4) { bottom:10%;right:5%;animation-delay:.5s; transform:rotate(-45deg); }
+    .chili-deco:nth-child(5) { top:50%; left:2%; animation-delay:3s;   transform:rotate(60deg); }
+    .chili-deco:nth-child(6) { top:40%; right:2%;animation-delay:1.5s; transform:rotate(-20deg); }
+    @keyframes floatChili {
+      0%,100% { transform:translateY(0); } 50% { transform:translateY(-18px); }
+    }
+    .hero-logo {
+      font-family:'Playfair Display',serif; font-size:clamp(3.5rem,12vw,9rem);
+      font-style:italic; font-weight:700; color:var(--white); line-height:1;
+      text-shadow:0 0 30px rgba(255,80,20,.6),4px 4px 0 var(--red-dark),8px 8px 0 rgba(0,0,0,.3);
+      animation:heroFadeIn .9s ease both;
+    }
+    .hero-logo span { color:var(--gold); }
+    .hero-sub {
+      margin-top:16px; font-size:clamp(1rem,3vw,1.4rem); font-weight:700;
+      letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.9);
+      animation:heroFadeIn 1.1s .2s ease both;
+    }
+    .hero-badge {
+      margin-top:32px; display:inline-block; background:var(--gold);
+      color:var(--text-dark); font-weight:800; font-size:.95rem;
+      padding:12px 36px; border-radius:999px; letter-spacing:.06em;
+      cursor:pointer; box-shadow:0 4px 20px rgba(212,160,23,.5);
+      transition:transform .2s,box-shadow .2s;
+      animation:heroFadeIn 1.2s .4s ease both; text-decoration:none;
+    }
+    .hero-badge:hover { transform:scale(1.06); box-shadow:0 8px 32px rgba(212,160,23,.7); }
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    /* PROMO */
+    #promo {
+      background:linear-gradient(135deg,var(--orange) 0%,var(--red) 60%,var(--red-dark) 100%);
+      padding:80px 5vw;
+      display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+    }
+    .promo-text { flex:1; min-width:260px; }
+    .promo-text h2 {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:clamp(2rem,5vw,3.5rem); color:var(--white); line-height:1.1;
+      text-shadow:3px 3px 0 rgba(0,0,0,.25);
+    }
+    .promo-text p { margin-top:12px; color:rgba(255,255,255,.88); font-size:1.1rem; font-weight:600; }
+    .promo-img-wrap { flex:1; min-width:280px; display:flex; justify-content:center; align-items:center; }
+    .food-circle {
+      width:clamp(280px,42vw,480px);
+      animation:wobble 4s ease-in-out infinite;
+      filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));
+    }
+    .food-circle img { width:100%; height:auto; object-fit:contain; display:block; }
+    @keyframes wobble {
+      0%,100%{transform:rotate(-3deg) scale(1)} 50%{transform:rotate(3deg) scale(1.04)}
+    }
+
+    /* BEST SELLER */
+    #bestseller {
+      background:linear-gradient(180deg,var(--red-dark) 0%,var(--red) 52%,var(--cream) 52%);
+      padding:80px 0 70px;
+    }
+    .section-label {
+      display:inline-block; background:var(--gold); color:var(--text-dark);
+      font-weight:800; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+      padding:6px 18px; border-radius:999px; margin-bottom:12px;
+    }
+    .section-title {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:clamp(1.8rem,4vw,2.8rem); color:var(--white);
+      text-shadow:2px 2px 0 rgba(0,0,0,.3);
+    }
+    .section-desc { color:rgba(255,255,255,.8); font-size:.95rem; font-weight:600; margin-top:6px; max-width:500px; }
+    .bs-header { text-align:center; padding:0 5vw 50px; }
+
+    /* Carousel */
+    .carousel-outer {
+      position:relative; width:100%; overflow:hidden; cursor:grab; user-select:none;
+    }
+    .carousel-outer:active { cursor:grabbing; }
+    .carousel-track {
+      display:flex; gap:28px; padding:16px 8vw 50px;
+      transition:transform .45s cubic-bezier(.25,.8,.25,1); will-change:transform;
+    }
+    .bs-card {
+      flex:0 0 clamp(240px,30vw,320px);
+      background:var(--white); border-radius:24px; box-shadow:var(--shadow);
+      overflow:hidden; transition:transform .3s,box-shadow .3s;
+    }
+    .bs-card:hover { transform:translateY(-10px) scale(1.02); box-shadow:0 24px 60px rgba(192,22,10,.3); }
+    .bs-card-img {
+      width:100%; height:200px; overflow:hidden; position:relative;
+    }
+    .bs-card-img img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .5s ease;
+    }
+    .bs-card:hover .bs-card-img img { transform:scale(1.08); }
+    .bs-card-img::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 55%,rgba(0,0,0,.18) 100%);
+    }
+    .bs-badge {
+      position:absolute; top:12px; left:12px; z-index:2;
+      background:var(--red); color:var(--white);
+      font-size:.72rem; font-weight:800; letter-spacing:.1em;
+      padding:4px 12px; border-radius:999px;
+      box-shadow:0 2px 8px rgba(192,22,10,.5);
+    }
+    .bs-card-body { padding:22px 22px 26px; }
+    .bs-card-name { font-weight:800; font-size:1.15rem; color:var(--text-dark); }
+    .bs-card-desc { font-size:.87rem; color:var(--text-mid); margin-top:7px; line-height:1.55; }
+    .bs-card-price { margin-top:16px; font-weight:800; font-size:1.25rem; color:var(--red); }
+    .bs-card-btn {
+      margin-top:14px; width:100%; padding:10px;
+      background:var(--red); color:var(--white);
+      border:none; border-radius:10px; font-family:inherit;
+      font-weight:800; font-size:.9rem; cursor:pointer;
+      transition:background .2s,transform .2s;
+    }
+    .bs-card-btn:hover { background:var(--red-dark); transform:scale(1.02); }
+
+    /* carousel nav */
+    .carousel-nav { display:flex; justify-content:center; gap:16px; padding-bottom:10px; }
+    .carousel-btn {
+      width:50px; height:50px; border-radius:50%; border:none;
+      background:var(--red); color:var(--white); font-size:1.3rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 16px rgba(192,22,10,.4); transition:background .2s,transform .2s;
+    }
+    .carousel-btn:hover { background:var(--red-dark); transform:scale(1.1); }
+    .carousel-dots { display:flex; gap:8px; align-items:center; }
+    .cdot {
+      width:8px; height:8px; border-radius:50%; background:#d9bfb5;
+      transition:background .3s,width .3s; cursor:pointer;
+    }
+    .cdot.active { background:var(--red); width:24px; border-radius:4px; }
+
+    /* MENU */
+    #menu { background:var(--cream); padding:80px 5vw; }
+    .menu-header { margin-bottom:48px; }
+    .menu-header .section-label { background:var(--red); color:var(--white); }
+    .menu-header .section-title { color:var(--red-dark); }
+    .menu-header .section-desc { color:var(--text-mid); }
+    .menu-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:24px;
+    }
+    .menu-card {
+      background:var(--white); border-radius:var(--radius);
+      box-shadow:0 4px 20px rgba(192,22,10,.1); overflow:hidden;
+      transition:transform .3s,box-shadow .3s; position:relative;
+    }
+    .menu-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); }
+    .menu-card-img {
+      width:100%; height:160px; overflow:hidden;
+      background:linear-gradient(135deg,#ffe0b2 0%,#ffcc80 100%);
+    }
+    .menu-card-img img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .5s ease;
+    }
+    .menu-card:hover .menu-card-img img { transform:scale(1.1); }
+
+    /* Scroll-reveal animation */
+    .reveal {
+      opacity:0; transform:translateY(40px);
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity:1; transform:translateY(0);
+    }
+    .menu-card-body { padding:16px; }
+    .menu-card-name { font-weight:800; font-size:1rem; }
+    .menu-card-desc { font-size:.83rem; color:var(--text-mid); margin-top:4px; line-height:1.5; }
+    .menu-card-price { margin-top:10px; font-weight:800; font-size:1.1rem; color:var(--gold); }
+    .menu-card-add {
+      position:absolute; bottom:16px; right:16px;
+      width:34px; height:34px; border-radius:50%;
+      background:var(--red); color:var(--white); border:none; font-size:1.3rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 12px rgba(192,22,10,.4); transition:transform .2s,background .2s;
+    }
+    .menu-card-add:hover { transform:scale(1.2); background:var(--red-dark); }
+
+    /* KONTAK */
+    #kontak {
+      background:linear-gradient(135deg,var(--red-dark) 0%,#500800 100%);
+      padding:80px 5vw; display:flex; gap:60px; flex-wrap:wrap;
+    }
+    .contact-info { flex:1; min-width:260px; }
+    .contact-info h2 {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:clamp(2rem,4vw,3rem); color:var(--white); line-height:1.15;
+    }
+    .contact-info p { color:rgba(255,255,255,.75); font-size:.95rem; margin-top:10px; max-width:400px; line-height:1.6; }
+    .contact-items { margin-top:32px; display:flex; flex-direction:column; gap:14px; }
+    .ci {
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15);
+      border-radius:var(--radius); padding:14px 20px;
+      display:flex; align-items:flex-start; gap:14px; backdrop-filter:blur(6px);
+    }
+    .ci-icon { font-size:1.4rem; flex-shrink:0; margin-top:2px; }
+    .ci-text { font-size:.88rem; color:rgba(255,255,255,.9); line-height:1.55; }
+    .ci-text strong {
+      display:block; color:var(--gold); font-weight:800;
+      font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px;
+    }
+    .contact-form { flex:1; min-width:280px; }
+    .form-card {
+      background:var(--white); border-radius:24px; padding:36px;
+      box-shadow:0 12px 48px rgba(0,0,0,.35);
+    }
+    .form-card h3 { font-weight:800; font-size:1.3rem; margin-bottom:4px; }
+    .form-card p { font-size:.88rem; color:var(--text-mid); margin-bottom:24px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+    .form-group label { font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--text-mid); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding:11px 14px; border:2px solid #e5d4c8; border-radius:10px;
+      font-family:inherit; font-size:.9rem; color:var(--text-dark);
+      background:var(--card-bg); outline:none; transition:border-color .2s;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--red); }
+    .form-group textarea { resize:vertical; min-height:80px; }
+    .btn-wa {
+      width:100%; padding:14px;
+      background:linear-gradient(135deg,var(--gold) 0%,#c8850a 100%);
+      color:var(--text-dark); font-weight:800; font-size:1rem;
+      border:none; border-radius:12px; cursor:pointer;
+      box-shadow:0 4px 18px rgba(212,160,23,.5);
+      transition:transform .2s,box-shadow .2s;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .btn-wa:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(212,160,23,.7); }
+
+    footer {
+      background:var(--text-dark); color:rgba(255,255,255,.5);
+      text-align:center; padding:28px; font-size:.85rem;
+    }
+    footer span { color:var(--gold); font-weight:700; }
+
+    .wa-float {
+      opacity:0; pointer-events:none; transition:opacity .4s;
+      position:fixed; bottom:28px; right:28px;
+      width:60px; height:60px; background:#25d366; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; font-size:1.8rem;
+      box-shadow:0 6px 24px rgba(37,211,102,.5); cursor:pointer; z-index:1000;
+      text-decoration:none; animation:pulse 2.5s ease-in-out infinite; transition:transform .2s;
+    }
+    .wa-float:hover { transform:scale(1.12); }
+    @keyframes pulse {
+      0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.5)} 50%{box-shadow:0 6px 36px rgba(37,211,102,.8)}
+    }
+
+    .toast {
+      position:fixed; bottom:100px; right:28px;
+      background:var(--red); color:var(--white);
+      padding:12px 22px; border-radius:12px; font-weight:700; font-size:.9rem;
+      box-shadow:var(--shadow); opacity:0; transform:translateY(20px);
+      transition:opacity .3s,transform .3s; pointer-events:none; z-index:1001;
+    }
+    .toast.show { opacity:1; transform:translateY(0); }
+
+    @media(max-width:600px) {
+      .form-row { grid-template-columns:1fr; }
+      #promo { padding:60px 5vw; }
+      .form-card { padding:24px 18px; }
+    }
+  
+    /* CART */
+    .cart-fab {
+      opacity:0; pointer-events:none; transition:opacity .4s;
+      position:fixed; bottom:100px; right:28px; z-index:1002;
+      width:60px; height:60px; background:var(--gold); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+      box-shadow:0 6px 24px rgba(212,160,23,.5); cursor:pointer;
+      transition:transform .2s; border:none;
+    }
+    .cart-fab:hover { transform:scale(1.12); }
+    .cart-badge {
+      position:absolute; top:-4px; right:-4px;
+      background:var(--red); color:#fff; font-size:.65rem; font-weight:800;
+      width:20px; height:20px; border-radius:50%;
+      display:none; align-items:center; justify-content:center;
+    }
+    .cart-badge.show { display:flex; }
+    .cart-panel {
+      position:fixed; bottom:170px; right:28px; z-index:1003;
+      width:300px; background:#fff; border-radius:20px;
+      box-shadow:0 12px 48px rgba(0,0,0,.25);
+      padding:20px; display:none; flex-direction:column; gap:12px;
+    }
+    .cart-panel.open { display:flex; }
+    .cart-panel h4 { font-weight:800; font-size:1rem; color:var(--text-dark); margin-bottom:4px; }
+    .cart-list { display:flex; flex-direction:column; gap:6px; max-height:200px; overflow-y:auto; }
+    .cart-item {
+      display:flex; align-items:center; justify-content:space-between;
+      background:var(--card-bg); border-radius:10px; padding:8px 12px; font-size:.85rem;
+    }
+    .cart-item-name { font-weight:700; flex:1; }
+    .cart-item-qty { 
+      display:flex; align-items:center; gap:8px; font-weight:800; color:var(--red);
+    }
+    .cart-qty-btn {
+      width:24px; height:24px; border-radius:50%; border:none;
+      background:var(--red); color:#fff; font-size:.9rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; font-weight:800;
+      transition:background .2s;
+    }
+    .cart-qty-btn:hover { background:var(--red-dark); }
+    .cart-empty { text-align:center; color:#aaa; font-size:.88rem; padding:12px 0; }
+    .cart-send-btn {
+      width:100%; padding:12px; background:linear-gradient(135deg,#25d366,#128c4e);
+      color:#fff; font-weight:800; font-size:.95rem; border:none; border-radius:12px;
+      cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+      transition:transform .2s, box-shadow .2s;
+      box-shadow:0 4px 16px rgba(37,211,102,.4);
+    }
+    .cart-send-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,.5); }
+    .cart-send-btn:disabled { background:#ccc; box-shadow:none; cursor:default; transform:none; }
+
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-active">Home</a>
+  <a href="#bestseller">Best Seller</a>
+  <a href="#menu">Menu lainnya</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+<section id="hero">
+  <div class="chili-deco">🌶️</div>
+  <div class="chili-deco">🌶️</div>
+  <div class="chili-deco">🌶️</div>
+  <div class="chili-deco">🌶️</div>
+  <div class="chili-deco">🌶️</div>
+  <div class="chili-deco">🌶️</div>
+  <div class="hero-logo">Waroeng<br><span>H T S</span></div>
+  <p class="hero-sub">Jajanan Kekinian Tanjungpinang</p>
+  <a href="#bestseller" class="hero-badge">🔥 Lihat Best Seller</a>
+</section>
+
+<section id="promo">
+  <div class="promo-text">
+    <h2>Hot Spicy<br>Seblak 🌶️</h2>
+    <p>Sensasi pedas yang bikin ketagihan! Nikmati cita rasa autentik Waroeng HTS setiap hari. Komplit, nampol, dan harganya ramah di kantong!</p>
+    <a href="#kontak" style="display:inline-block;margin-top:24px;background:var(--white);color:var(--red);font-weight:800;padding:12px 30px;border-radius:999px;text-decoration:none;transition:transform .2s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Pesan Sekarang 🚀</a>
+  </div>
+  <div class="promo-img-wrap">
+    <div class="food-circle">
+        <img src="SEBLAK1.png" alt="seblak Waroeng H T S"; />
+    </div>
+  </div>
+</section>
+
+<section id="bestseller">
+  <div class="bs-header">
+    <div class="section-label">⭐ Terpopuler</div>
+    <h2 class="section-title">Best Seller Kami</h2>
+    <p class="section-desc" style="margin:6px auto 0;text-align:center;">Lima menu yang paling banyak dipesan setiap hari! Jangan sampai kehabisan.</p>
+  </div>
+
+  <div class="carousel-outer" id="carousel">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="bs-card">
+    
+        <div class="bs-card-img">
+          <span class="bs-badge">🏆 BEST</span>
+          <img src="SEBLAK11.png" alt="seblak komplit Waroeng H T S" />
+        </div>
+        <div class="bs-card-body">
+          <div class="bs-card-name">Seblak Komplit</div>
+          <div class="bs-card-desc">Seblak super pedas dengan topping lengkap — dimsum, telur, udang, dan kerupuk. Cita rasa autentik yang bikin nagih!</div>
+          <div class="bs-card-price">Rp 15.000</div>
+          <button class="bs-card-btn" onclick="addToCart('Seblak Komplit')">🛒 Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <div class="bs-card">
+        <div class="bs-card-img">
+          <span class="bs-badge" style="background:var(--orange)">🔥 HOT</span>
+          <img src="PANGSIT1.png" alt="pangsit chili oil Waroeng H T S" />
+        </div>
+        <div class="bs-card-body">
+          <div class="bs-card-name">Pangsit Chili Oil</div>
+          <div class="bs-card-desc">Pangsit goreng renyah disiram chili oil harum spesial. Kombinasi gurih, crispy dan pedas yang sulit ditolak!</div>
+          <div class="bs-card-price">Rp 10.000</div>
+          <button class="bs-card-btn" onclick="addToCart('Pangsit Chili Oil')">🛒 Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <div class="bs-card">
+        <div class="bs-card-img">
+          <span class="bs-badge" style="background:#2e7d32">✨ BARU</span>
+          <img src="DIMSUM1.png" alt="dimsum Waroeng H T S" />
+        </div>
+        <div class="bs-card-body">
+          <div class="bs-card-name">Dimsum</div>
+          <div class="bs-card-desc">Dimsum kukus lembut dengan isian daging dan udang pilihan. Autentik, nampol, dan bikin ketagihan setiap suapan!</div>
+          <div class="bs-card-price">Rp 12.000</div>
+          <button class="bs-card-btn" onclick="addToCart('Dimsum')">🛒 Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <div class="bs-card">
+        <div class="bs-card-img">
+          <span class="bs-badge" style="background:var(--orange)">🔥 HOT</span>
+          <img src="TELATELA1.png" alt="tela-tela Waroeng H T S" />
+        </div>
+        <div class="bs-card-body">
+          <div class="bs-card-name">Tela-Tela</div>
+          <div class="bs-card-desc">Singkong goreng crispy bertabur berbagai topping pilihan. Snack klasik yang tidak pernah membosankan!</div>
+          <div class="bs-card-price">Rp 5.000</div>
+          <button class="bs-card-btn" onclick="addToCart('Tela-Tela')">🛒 Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <div class="bs-card">
+        <div class="bs-card-img">
+          <span class="bs-badge" style="background:#2e7d32">✨ BARU</span>
+          <img src="DIMSUMKEJU1.png" alt="dimsum goreng keju Waroeng H T S" />
+        </div>
+        <div class="bs-card-body">
+          <div class="bs-card-name">Dimsum Goreng Keju</div>
+          <div class="bs-card-desc">Renyah di luar, lumer di dalam! Perpaduan dimsum gurih dengan isian keju melimpah yang bikin setiap gigitan makin nagih!</div>
+          <div class="bs-card-price">Rp 12.000</div>
+          <button class="bs-card-btn" onclick="addToCart('Dimsum Goreng Keju')">🛒 Pesan Sekarang</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-nav">
+    <button class="carousel-btn" id="prevBtn">&#8592;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <button class="carousel-btn" id="nextBtn">&#8594;</button>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="menu-header">
+    <div class="section-label">🍽️ Eksplorasi Lebih</div>
+    <h2 class="section-title">Menu Lainnya</h2>
+    <p class="section-desc">Masih banyak pilihan lezat lainnya yang siap memanjakan lidah kamu setiap hari.</p>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="kontak">
+  <div class="contact-info">
+    <h2>Kontak &amp;<br>Pemesanan</h2>
+    <p>Ingin pesan dalam jumlah banyak, catering, atau sekadar bertanya? Kami siap membantu!</p>
+    <div class="contact-items">
+      <div class="ci"><div class="ci-icon">📱</div><div class="ci-text"><strong>WhatsApp / Telepon</strong>+62 831-6662-3428<br>Respon cepat — chat dulu ya!</div></div>
+      <a href="https://maps.app.goo.gl/2URZg88vwHJBCDuXA" target="_blank" style="text-decoration:none;"><div class="ci" style="cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''"><div class="ci-icon">📍</div><div class="ci-text"><strong>Lokasi</strong>Jl. Cendrawasih, Sebrang masjid Al iltidzam Batu IX TPIbr>Kepulauan Riau, Indonesia<br><span style="color:var(--gold);font-size:.78rem;font-weight:800;">🗺️ Buka di Google Maps →</span></div></div></a>
+      <a href="https://www.instagram.com/waroeng_hotspicyseblak" target="_blank" style="text-decoration:none;"><div class="ci" style="cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background=''"><div class="ci-icon">📸</div><div class="ci-text"><strong>Instagram</strong>@waroeng_hotspicyseblak<br>Follow untuk update menu &amp; promo terbaru!<br><span style="color:var(--gold);font-size:.78rem;font-weight:800;">📲 Buka Instagram →</span></div></div></a>
+      <div class="ci"><div class="ci-icon">🕐</div><div class="ci-text"><strong>Jam Operasional</strong>Senin – Sabtu, 14.00 – 21.00 WIB<br>Termasuk hari libur nasional</div></div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-card">
+      <h3>Kirim Pesan 🚀</h3>
+      <p>Isi form di bawah untuk pemesanan, catering, atau pertanyaan. Kami akan segera membalas via WhatsApp.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nama</label><input type="text" id="fNama" placeholder="Nama kamu" /></div>
+        <div class="form-group"><label>No. WhatsApp</label><input type="tel" id="fWa" placeholder="08xx-xxxx-xxxx" /></div>
+      </div>
+      <div class="form-group">
+        <label>Keperluan</label>
+        <select id="fKeperluan">
+          <option value="">-- Pilih Keperluan --</option>
+          <option value="Pesan Menu">Pesan Menu</option>
+          <option value="Catering">Catering</option>
+          <option value="Pertanyaan">Pertanyaan Umum</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Menu yang Diinginkan</label><input type="text" id="fMenu" placeholder="Contoh: 2 Seblak Komplit, 3 Dimsum" /></div>
+      <div class="form-group"><label>Pesan Tambahan</label><textarea id="fPesan" placeholder="Tingkat kepedasan, alamat pengiriman, dll..."></textarea></div>
+      <button class="btn-wa" onclick="kirimWA()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Kirim via WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 <span>Waroeng HTS</span> – Jajanan Kekinian Tanjungpinang 🌶️ All rights reserved.</p>
+</footer>
+
+
+<div class="cart-panel" id="cartPanel">
+  <h4>🛒 Pesanan Kamu</h4>
+  <div class="cart-list" id="cartList">
+    <div class="cart-empty">Belum ada pesanan</div>
+  </div>
+  <button class="cart-send-btn" id="cartSendBtn" onclick="kirimPesananWA()" disabled>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Kirim Pesanan via WA
+  </button>
+</div>
+<button class="cart-fab" id="cartFab" onclick="toggleCart()">
+  🛒<span class="cart-badge" id="cartBadge">0</span>
+</button>
+
+<a class="wa-float" href="https://wa.me/+6283166623428" target="_blank">💬</a>
+<div class="toast" id="toast"></div>
+
+<script>
+const menus = [
+  { name: 'Sempol', img:'SEMPOL1.jpg', desc:'Sempol ayam dengan cita rasa gurih dan tekstur kenyal yang pas. Nikmat disantap hangat dengan saus favoritmu, bikin susah berhenti ngemil!', price: 'Rp.1.000' },
+  { name: 'Basreng Chili Oil', img:'BASRENGCILI1.jpg', desc:'Basreng crispy dengan chili oil pedas gurih yang meresap sempurna. Pedasnya nampol, kriuknya bikin ketagihan!', price: 'Rp.6.000' },
+  { name: 'Cilok Goang', img:'CILOKGO1.jpg', desc:'Cilok kenyal dengan bumbu goang pedas yang meresap sempurna. Pedasnya nampol, rasanya bikin ketagihan!', price: 'Rp.10.000' },
+  { name: 'Udang Keju', img:'UDANGKEJU1.jpg', desc:'Udang crispy berlapis keju leleh yang creamy dan gurih. Perpaduan seafood dan dairy yang memanjakan.', price: 'Rp.10.000' }
+];
+
+const grid = document.getElementById('menuGrid');
+menus.forEach((m, i) => {
+  const c = document.createElement('div');
+  c.className = 'menu-card reveal';
+  c.style.transitionDelay = (i * 0.12) + 's';
+  c.innerHTML = `
+    <div class="menu-card-img">
+      <img src="${m.img}" alt="${m.name}" onerror="this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;\\'>🍽️</div>'" />
+    </div>
+    <div class="menu-card-body">
+      <div class="menu-card-name">${m.name}</div>
+      <div class="menu-card-desc">${m.desc}</div>
+      <div class="menu-card-price">${m.price}</div>
+    </div>
+    <button class="menu-card-add" onclick="addToCart('${m.name.replace(/'/g,"\\'")}')">+</button>`;
+  grid.appendChild(c);
+});
+
+// Scroll reveal observer
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+// CART STATE
+const cart = {};
+
+function addToCart(name) {
+  cart[name] = (cart[name] || 0) + 1;
+  renderCart();
+  showToast('✅ ' + name + ' ditambahkan!');
+}
+
+function changeQty(name, delta) {
+  cart[name] = (cart[name] || 0) + delta;
+  if (cart[name] <= 0) delete cart[name];
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById('cartList');
+  const badge = document.getElementById('cartBadge');
+  const sendBtn = document.getElementById('cartSendBtn');
+  const keys = Object.keys(cart);
+  const total = keys.reduce((s, k) => s + cart[k], 0);
+
+  badge.textContent = total;
+  badge.classList.toggle('show', total > 0);
+  sendBtn.disabled = total === 0;
+
+  if (keys.length === 0) {
+    list.innerHTML = '<div class="cart-empty">Belum ada pesanan</div>';
+    return;
+  }
+  list.innerHTML = keys.map((name, i) => `
+    <div class="cart-item">
+      <span class="cart-item-name">${i+1}. ${name}</span>
+      <div class="cart-item-qty">
+        <button class="cart-qty-btn" onclick="changeQty('${name.replace(/'/g,"\'")}', -1)">−</button>
+        <span>${cart[name]}x</span>
+        <button class="cart-qty-btn" onclick="changeQty('${name.replace(/'/g,"\'")}', 1)">+</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleCart() {
+  const panel = document.getElementById('cartPanel');
+  panel.classList.toggle('open');
+}
+
+function kirimPesananWA() {
+  const keys = Object.keys(cart);
+  if (keys.length === 0) return;
+  const itemList = keys.map((name, i) => `${i+1}. ${name} — ${cart[name]}x`).join('\n');
+  const text = '*Halo Waroeng HTS!* \n\nSaya ingin memesan:\n' + itemList + '\n\nMohon konfirmasi ketersediaan dan total harganya ya. Terima kasih!';
+  window.open('https://wa.me/6283166623428?text=' + encodeURIComponent(text), '_blank');
+}
+
+// CAROUSEL
+(function() {
+  const track   = document.getElementById('carouselTrack');
+  const outer   = document.getElementById('carousel');
+  const dotsWrap= document.getElementById('carouselDots');
+
+  // --- Clone cards for infinite loop ---
+  const origCards = Array.from(track.querySelectorAll('.bs-card'));
+  const total     = origCards.length;
+
+  // Prepend clones of last N cards, append clones of first N cards
+  const clonesBefore = origCards.map(c => c.cloneNode(true));
+  const clonesAfter  = origCards.map(c => c.cloneNode(true));
+  clonesBefore.forEach(c => track.prepend(c));
+  clonesAfter.forEach(c  => track.appendChild(c));
+
+  // current index now refers to position in the FULL list (clones + originals + clones)
+  // real cards start at index `total`
+  let current = total; // start on first real card
+  let autoTimer, startX = 0, isDragging = false, startTranslate = 0;
+  let isJumping = false;
+
+  // Build dots (only for original cards)
+  origCards.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'cdot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => { goTo(i + total); resetAuto(); });
+    dotsWrap.appendChild(d);
+  });
+
+  function getW() {
+    const allCards = track.querySelectorAll('.bs-card');
+    return allCards[0].offsetWidth + 28;
+  }
+
+  function updateDots(idx) {
+    const realIdx = ((idx - total) % total + total) % total;
+    dotsWrap.querySelectorAll('.cdot').forEach((d,i) => d.classList.toggle('active', i === realIdx));
+  }
+
+  function setPos(idx, animated) {
+    track.style.transition = animated ? 'transform .45s cubic-bezier(.25,.8,.25,1)' : 'none';
+    track.style.transform  = `translateX(-${idx * getW()}px)`;
+  }
+
+  function goTo(idx, animated = true) {
+    current = idx;
+    setPos(current, animated);
+    updateDots(current);
+  }
+
+  // After transition ends, silently jump if on a clone
+  track.addEventListener('transitionend', () => {
+    if (isJumping) return;
+    const allLen = total * 3;
+    if (current < total) {
+      isJumping = true;
+      current = current + total;
+      setPos(current, false);
+      isJumping = false;
+    } else if (current >= total * 2) {
+      isJumping = true;
+      current = current - total;
+      setPos(current, false);
+      isJumping = false;
+    }
+  });
+
+  // Init position without animation
+  setPos(current, false);
+
+  document.getElementById('prevBtn').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+
+  function startAuto() { autoTimer = setInterval(() => goTo(current + 1), 3500); }
+  function resetAuto() { clearInterval(autoTimer); startAuto(); }
+  startAuto();
+
+  function onDown(e) {
+    isDragging    = true;
+    startX        = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+    startTranslate= current * getW();
+    track.style.transition = 'none';
+    clearInterval(autoTimer);
+  }
+  function onMove(e) {
+    if (!isDragging) return;
+    const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    track.style.transform = `translateX(-${startTranslate + (startX - x)}px)`;
+  }
+  function onUp(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    const x    = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
+    const diff = startX - x;
+    track.style.transition = '';
+    if (Math.abs(diff) > 60) diff > 0 ? goTo(current + 1) : goTo(current - 1);
+    else goTo(current);
+    startAuto();
+  }
+
+  outer.addEventListener('mousedown',  onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup',   onUp);
+  outer.addEventListener('touchstart', onDown, { passive: true });
+  outer.addEventListener('touchmove',  onMove, { passive: true });
+  outer.addEventListener('touchend',   onUp);
+  window.addEventListener('resize',    () => setPos(current, false));
+})();
+
+// Navbar active
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let found = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) found = s.id; });
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.toggle('nav-active', a.getAttribute('href') === '#'+found);
+  });
+}, {passive:true});
+
+// Show/hide float buttons after hero section
+const heroSection = document.getElementById('hero');
+const floatEls = [document.querySelector('.wa-float'), document.getElementById('cartFab')];
+window.addEventListener('scroll', () => {
+  const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+  const show = window.scrollY > heroBottom - 100;
+  floatEls.forEach(el => {
+    if (!el) return;
+    el.style.opacity = show ? '1' : '0';
+    el.style.pointerEvents = show ? 'auto' : 'none';
+  });
+  // Hide cart panel too if scrolled back to hero
+  if (!show) document.getElementById('cartPanel').classList.remove('open');
+}, {passive:true});
+
+function kirimWA() {
+  const nama = document.getElementById('fNama').value.trim();
+  const wa   = document.getElementById('fWa').value.trim();
+  const kep  = document.getElementById('fKeperluan').value;
+  const menu = document.getElementById('fMenu').value.trim();
+  const pesan= document.getElementById('fPesan').value.trim();
+  if (!nama || !wa) { showToast('⚠️ Nama & No. WhatsApp wajib diisi!'); return; }
+  const text = `*Halo Waroeng HTS!* 🌶️\n\n*Nama:* ${nama}\n*No. WA:* ${wa}\n*Keperluan:* ${kep||'-'}\n*Menu:* ${menu||'-'}\n*Pesan:* ${pesan||'-'}\n\nDitunggu konfirmasinya ya! 🙏`;
+  window.open('https://wa.me/6283166623428?text=' + encodeURIComponent(text), '_blank');
+}
+</script>
+</body>
+</html>
